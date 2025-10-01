@@ -1,9 +1,11 @@
 package ie.atu.lab3cicd;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequestMapping("/product")
 @RestController
@@ -21,12 +23,22 @@ public class ProductController {
         Product myProduct = new Product("TV",499);
         return myList;
     }
+
+    @GetMapping("productCount")
+    public int getProductCount()
+    {
+        return myList.size();
+    }
+
     @PostMapping("/addProduct")
-    public Product addProduct(@RequestBody Product myProduct)
+    public Product addProduct(@Valid @RequestBody Product myProduct)
     {
         myList.add(myProduct);
         return myProduct;
     }
+
+
+
 
 
 }
